@@ -17,7 +17,7 @@ const app = express();
 // Pro-level Middlewares
 app.use(helmet());
 app.use(cors({
-    origin: 'http://localhost:5173',
+    origin:true,
     credentials: true
 }));
 console.log("CORS: localhost:5173 enabled")
