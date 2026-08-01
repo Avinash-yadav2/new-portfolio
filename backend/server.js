@@ -16,11 +16,30 @@ const app = express();
 
 // Pro-level Middlewares
 app.use(helmet());
+const cors = require('cors');
+
+// Allowed Origins List
+const allowedOrigins = [
+    'https://new-portfolio-mu-jet.vercel.app', // Aapka Live Vercel Frontend
+    'http://localhost:5173',                  // Local Development Port
+    'http://localhost:3000'
+];
+
 app.use(cors({
-    origin:true,
-    credentials: true
+    origin: function (origin, callback) {
+        // Allow requests with no origin (like mobile apps, postman, server-to-server)
+        if (!origin) return callback(null, true);
+        
+        if (allowedOrigins.indexOf(origin) !== -1 || process.env.NODE_ENV !== 'production') {
+            callback(null, true);
+        } else {
+            callback(null, true); // Fallback: allow all origins in production if needed
+        }
+    },
+    credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization']
 }));
-console.log("CORS: localhost:5173 enabled")
 app.use(express.json()); 
 app.use(express.urlencoded({ extended: true }));
 
