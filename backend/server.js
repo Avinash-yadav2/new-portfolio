@@ -16,7 +16,6 @@ const app = express();
 
 // Pro-level Middlewares
 app.use(helmet());
-const cors = require('cors');
 
 // Allowed Origins List
 const allowedOrigins = [
