@@ -258,42 +258,60 @@ const Hero = ({ isDark }) => {
          </div>
 
          {projects.length > 0 ? (
-            <div className="flex flex-col gap-16">
+            <div className="flex flex-col relative pb-10">
                {projects.map((project, index) => (
-                  <div key={index} className={`relative rounded-[2.5rem] border overflow-hidden group transition-all duration-500
-                     ${isDark ? 'bg-zinc-900/40 border-zinc-800 hover:border-[#00de51]/40' : 'bg-white border-zinc-200 hover:shadow-xl'}`}>
-                     <div className="grid grid-cols-1 lg:grid-cols-2">
-                        <div className="relative min-h-[300px] lg:min-h-[450px] overflow-hidden bg-zinc-950">
-                           <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,222,81,0.1),transparent_70%)]"></div>
-                           <img src={getProjectImage(project.image)} alt={project.title} className="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105" />
-                           {project.featured && (
-                              <div className="absolute top-8 left-8 z-20">
-                                 <span className="px-3 py-1.5 rounded-lg bg-black/60 backdrop-blur-md text-[#00de51] text-[10px] font-bold uppercase tracking-widest border border-[#00de51]/30">Featured</span>
-                              </div>
-                           )}
-                        </div>
-                        <div className="p-8 md:p-14 flex flex-col justify-center">
-                           <h3 className={`text-3xl md:text-4xl font-bold mb-6 ${isDark ? 'text-white' : 'text-zinc-900'}`}>{project.title}</h3>
-                           <p className={`text-base leading-relaxed mb-8 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>{project.description}</p>
-                           <div className="flex flex-wrap gap-2 mb-10">
-                              {project.techStack.map((t, i) => (
-                                 <span key={i} className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wide border transition-colors
-                                    ${isDark ? 'border-zinc-800 bg-zinc-900/50 text-zinc-400' : 'border-zinc-200 bg-zinc-50'}`}>
-                                    {t}
-                                 </span>
-                              ))}
+                  <div 
+                     key={index} 
+                     className="sticky w-full mb-16 md:mb-32 transition-transform duration-700 ease-out"
+                     style={{ 
+                        top: `calc(6rem + ${index * 24}px)`, 
+                        zIndex: 10 + index 
+                     }}
+                  >
+                     {/* Solid background plate to perfectly hide previous pinned cards without transparency mixing */}
+                     <div className={`absolute inset-0 rounded-[2.5rem] ${isDark ? 'bg-[#09090b]' : 'bg-white'}`}></div>
+                     
+                     <div className={`relative rounded-[2.5rem] border overflow-hidden group transition-all duration-500 w-full
+                        ${isDark 
+                           ? 'bg-zinc-900/40 border-zinc-800 hover:border-[#00de51]/40 shadow-[0_-15px_40px_rgba(0,0,0,0.5)]' 
+                           : 'bg-white border-zinc-200 hover:shadow-xl shadow-[0_-15px_40px_rgba(0,0,0,0.1)]'}`}>
+                        <div className="grid grid-cols-1 lg:grid-cols-2">
+                           <div className="relative min-h-[300px] lg:min-h-[450px] overflow-hidden bg-zinc-950 flex items-center justify-center p-6 lg:p-12">
+                              <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,222,81,0.1),transparent_70%)]"></div>
+                              <img 
+                                 src={getProjectImage(project.image)} 
+                                 alt={project.title} 
+                                 className="w-full h-full object-contain relative z-10 transition-transform duration-700 ease-[cubic-bezier(0.25,0.46,0.45,0.94)] group-hover:scale-105" 
+                              />
+                              {project.featured && (
+                                 <div className="absolute top-8 left-8 z-20">
+                                    <span className="px-3 py-1.5 rounded-lg bg-black/60 backdrop-blur-md text-[#00de51] text-[10px] font-bold uppercase tracking-widest border border-[#00de51]/30">Featured</span>
+                                 </div>
+                              )}
                            </div>
-                           <div className="flex items-center gap-8 pt-8 border-t border-zinc-800/50">
-                              {project.liveLink && (
-                                 <a href={project.liveLink} target="_blank" rel="noreferrer" className={`flex items-center gap-2 text-sm font-bold transition-all hover:text-[#00de51] ${isDark ? 'text-white' : 'text-black'}`}>
-                                    Live Demo <ArrowUpRight size={16} />
-                                 </a>
-                              )}
-                              {project.repoLink && (
-                                 <a href={project.repoLink} target="_blank" rel="noreferrer" className={`flex items-center gap-2 text-sm font-bold transition-colors hover:text-[#00de51] text-zinc-500`}>
-                                    Source Code <Code2 size={16} />
-                                 </a>
-                              )}
+                           <div className="p-8 md:p-14 flex flex-col justify-center">
+                              <h3 className={`text-3xl md:text-4xl font-bold mb-6 ${isDark ? 'text-white' : 'text-zinc-900'}`}>{project.title}</h3>
+                              <p className={`text-base leading-relaxed mb-8 ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>{project.description}</p>
+                              <div className="flex flex-wrap gap-2 mb-10">
+                                 {project.techStack.map((t, i) => (
+                                    <span key={i} className={`px-3 py-1.5 rounded-lg text-[10px] font-bold uppercase tracking-wide border transition-colors
+                                       ${isDark ? 'border-zinc-800 bg-zinc-900/50 text-zinc-400' : 'border-zinc-200 bg-zinc-50'}`}>
+                                       {t}
+                                    </span>
+                                 ))}
+                              </div>
+                              <div className="flex items-center gap-8 pt-8 border-t border-zinc-800/50">
+                                 {project.liveLink && (
+                                    <a href={project.liveLink} target="_blank" rel="noreferrer" className={`flex items-center gap-2 text-sm font-bold transition-all hover:text-[#00de51] ${isDark ? 'text-white' : 'text-black'}`}>
+                                       Live Demo <ArrowUpRight size={16} />
+                                    </a>
+                                 )}
+                                 {project.repoLink && (
+                                    <a href={project.repoLink} target="_blank" rel="noreferrer" className={`flex items-center gap-2 text-sm font-bold transition-colors hover:text-[#00de51] text-zinc-500`}>
+                                       Source Code <Code2 size={16} />
+                                    </a>
+                                 )}
+                              </div>
                            </div>
                         </div>
                      </div>
