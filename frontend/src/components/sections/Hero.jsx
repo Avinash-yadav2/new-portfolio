@@ -1,4 +1,3 @@
-// src/components/sections/Hero.jsx
 import React, { useState, useEffect } from 'react';
 import { Briefcase, GraduationCap, Calendar, MapPin, Award, ArrowUpRight, Code2, Database, Cloud, Server, LayoutTemplate, GitBranch, Send, Terminal, Layers, Cpu, Sparkles } from 'lucide-react';
 import API, { BASE_URL } from '../../api'; 
@@ -261,20 +260,17 @@ const Hero = ({ isDark }) => {
             <div className="flex flex-col relative pb-10">
                {projects.map((project, index) => (
                   <div 
-                     key={index} 
-                     className="sticky w-full mb-16 md:mb-32 transition-transform duration-700 ease-out"
-                     style={{ 
-                        top: `calc(6rem + ${index * 24}px)`, 
-                        zIndex: 10 + index 
-                     }}
+                     key={project._id || index} 
+                     className="sticky top-24 w-full mb-16 md:mb-32"
+                     style={{ zIndex: 10 + index }}
                   >
-                     {/* Solid background plate to perfectly hide previous pinned cards without transparency mixing */}
                      <div className={`absolute inset-0 rounded-[2.5rem] ${isDark ? 'bg-[#09090b]' : 'bg-white'}`}></div>
                      
-                     <div className={`relative rounded-[2.5rem] border overflow-hidden group transition-all duration-500 w-full
-                        ${isDark 
-                           ? 'bg-zinc-900/40 border-zinc-800 hover:border-[#00de51]/40 shadow-[0_-15px_40px_rgba(0,0,0,0.5)]' 
-                           : 'bg-white border-zinc-200 hover:shadow-xl shadow-[0_-15px_40px_rgba(0,0,0,0.1)]'}`}>
+                     <div 
+                        className={`relative rounded-[2.5rem] border overflow-hidden group w-full transition-all duration-500
+                           ${isDark 
+                              ? 'bg-zinc-900/40 border-zinc-800 hover:border-[#00de51]/40 shadow-[0_-15px_40px_rgba(0,0,0,0.5)]' 
+                              : 'bg-white border-zinc-200 hover:shadow-xl shadow-[0_-15px_40px_rgba(0,0,0,0.1)]'}`}>
                         <div className="grid grid-cols-1 lg:grid-cols-2">
                            <div className="relative min-h-[300px] lg:min-h-[450px] overflow-hidden bg-zinc-950 flex items-center justify-center p-6 lg:p-12">
                               <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,222,81,0.1),transparent_70%)]"></div>
@@ -367,7 +363,7 @@ const Hero = ({ isDark }) => {
                <div className="flex flex-col justify-between">
                   <div>
                      <h2 className={`text-4xl md:text-6xl font-bold leading-[1.1] mb-6 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
-                        Let’s start a <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00de51] to-emerald-600">project together.</span>
+                        Let's start a <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00de51] to-emerald-600">project together.</span>
                      </h2>
                      <p className={`text-base leading-relaxed max-w-sm ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
                         Have an idea? I'm currently open for new opportunities. Let's build something amazing.
