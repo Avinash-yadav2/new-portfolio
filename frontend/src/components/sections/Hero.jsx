@@ -1,5 +1,4 @@
-// src/components/sections/Hero.jsx
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Briefcase, GraduationCap, Calendar, MapPin, Award, ArrowUpRight, Code2, Database, Cloud, Server, LayoutTemplate, GitBranch, Send, Terminal, Layers, Cpu, Sparkles } from 'lucide-react';
 import API, { BASE_URL } from '../../api'; 
 import avi from '../../assets/avi.png'; 
@@ -14,6 +13,8 @@ const Hero = ({ isDark }) => {
 
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [sending, setSending] = useState(false);
+
+  const projectCardRefs = useRef([]);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -38,6 +39,46 @@ const Hero = ({ isDark }) => {
     const barTimer = setTimeout(() => setAnimateBars(true), 500);
     return () => { clearInterval(timer); clearTimeout(barTimer); };
   }, []);
+
+  useEffect(() => {
+    const stickyOffsetPx = 96;
+    const spacingPx = 24;
+    const fadeDistance = 320;
+
+    const updateCardStyles = () => {
+      projectCardRefs.current.forEach((el, i) => {
+        if (!el) return;
+        const rect = el.getBoundingClientRect();
+        const stickyTop = stickyOffsetPx + i * spacingPx;
+        const scrolledPast = stickyTop - rect.top;
+        const progress = Math.min(Math.max(scrolledPast / fadeDistance, 0), 1);
+        const scale = 1 - progress * 0.08;
+        const opacity = 1 - progress * 0.35;
+        const translateY = progress * 10;
+        el.style.transform = `scale(${scale}) translateY(${translateY}px)`;
+        el.style.opacity = String(opacity);
+      });
+    };
+
+    let ticking = false;
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          updateCardStyles();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+
+    updateCardStyles();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('resize', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
+  }, [projects]);
 
   const formatTime = (date) => date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: false });
   const formatDate = (date) => date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
@@ -261,20 +302,22 @@ const Hero = ({ isDark }) => {
             <div className="flex flex-col relative pb-10">
                {projects.map((project, index) => (
                   <div 
-                     key={index} 
-                     className="sticky w-full mb-16 md:mb-32 transition-transform duration-700 ease-out"
+                     key={project._id || index} 
+                     className="sticky w-full mb-16 md:mb-32"
                      style={{ 
                         top: `calc(6rem + ${index * 24}px)`, 
                         zIndex: 10 + index 
                      }}
                   >
-                     {/* Solid background plate to perfectly hide previous pinned cards without transparency mixing */}
                      <div className={`absolute inset-0 rounded-[2.5rem] ${isDark ? 'bg-[#09090b]' : 'bg-white'}`}></div>
                      
-                     <div className={`relative rounded-[2.5rem] border overflow-hidden group transition-all duration-500 w-full
-                        ${isDark 
-                           ? 'bg-zinc-900/40 border-zinc-800 hover:border-[#00de51]/40 shadow-[0_-15px_40px_rgba(0,0,0,0.5)]' 
-                           : 'bg-white border-zinc-200 hover:shadow-xl shadow-[0_-15px_40px_rgba(0,0,0,0.1)]'}`}>
+                     <div 
+                        ref={(el) => { projectCardRefs.current[index] = el; }}
+                        style={{ willChange: 'transform, opacity', transition: 'transform 0.15s ease-out, opacity 0.15s ease-out' }}
+                        className={`relative rounded-[2.5rem] border overflow-hidden group w-full origin-top
+                           ${isDark 
+                              ? 'bg-zinc-900/40 border-zinc-800 hover:border-[#00de51]/40 shadow-[0_-15px_40px_rgba(0,0,0,0.5)]' 
+                              : 'bg-white border-zinc-200 hover:shadow-xl shadow-[0_-15px_40px_rgba(0,0,0,0.1)]'}`}>
                         <div className="grid grid-cols-1 lg:grid-cols-2">
                            <div className="relative min-h-[300px] lg:min-h-[450px] overflow-hidden bg-zinc-950 flex items-center justify-center p-6 lg:p-12">
                               <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(0,222,81,0.1),transparent_70%)]"></div>
@@ -367,7 +410,7 @@ const Hero = ({ isDark }) => {
                <div className="flex flex-col justify-between">
                   <div>
                      <h2 className={`text-4xl md:text-6xl font-bold leading-[1.1] mb-6 ${isDark ? 'text-white' : 'text-zinc-900'}`}>
-                        Let’s start a <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00de51] to-emerald-600">project together.</span>
+                        Let's start a <br/><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00de51] to-emerald-600">project together.</span>
                      </h2>
                      <p className={`text-base leading-relaxed max-w-sm ${isDark ? 'text-zinc-400' : 'text-zinc-600'}`}>
                         Have an idea? I'm currently open for new opportunities. Let's build something amazing.
